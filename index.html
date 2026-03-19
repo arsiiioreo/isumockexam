@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <link rel="shortcut icon" href="isu_logo.png" type="image/x-icon">
+    <title>Mock Exam</title>
+</head>
+<body>
+    <div class="d-flex flex-column align-items-center w-100 vh-100 pt-5 bg-body-secondary">
+        <!-- Header -->
+        <div class="d-flex flex-column align-items-center w-100 gap-2 mb-4">
+            <img src="isu_logo.png" alt="ISU Logo" height="80">
+            <div class="d-none d-md-flex flex-column align-items-center">
+                <h3 class="mb-1 fw-bold ">Isabela State University - <span class="fs-3 mb-0 fw-bold fst-italic text-success">Mock Exam</span></h3>
+                <small class="text-center">This is page is not associated with any ISU campus and the content of the exam is not official.</small>
+            </div>
+            <div class="d-flex d-md-none flex-column align-items-center justify-content-center">
+                <h5 class="mb-1 fw-bold ">Isabela State University - <span class="mb-0 fw-bold fst-italic text-success">Mock Exam</span></h3>
+                <small class="w-75 text-center">This is page is not associated with any ISU campus and the content of the exam is not official.</small>
+            </div>
+        </div>
+        <!-- Exam -->
+        <div class="bg-white border-top border-4 border-success p-4 rounded-2 shadow-sm" style="max-width: 600px; width: 90%;">
+            <div class="card-body">
+                <small id="time" class="d-none">Timer: <span id="timer">00:00:00</span></small>
+                <!-- Exam Header -->
+                <div id="examHeader" class="d-flex flex-column mb-4">
+                    <h3 id="headerTitle" class="fw-bold mb-1"></h5>
+                    <small id="headerSubtitle"></small>
+                </div>
+
+                <!-- Exam Body -->
+                <div class="d-flex w-100" style="font-size: small;">
+                    <div id="info" class="d-none row g-2">
+                        <div class="col-6">
+                            <label for="lastname" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastname">
+                        </div>
+                        <div class="col-6">
+                            <label for="firstname" class="form-label ">First Name</label>
+                            <input type="text" class="form-control" id="firstname">
+                        </div>
+                        <div class="col-6">
+                            <label for="middlename" class="form-label ">Middle Name</label>
+                            <input type="text" class="form-control" id="middlename">
+                        </div>
+                        <div class="col-6">
+                            <label for="campus" class="form-label ">Campus</label>
+                            <input type="text" class="form-control" id="campus">
+                        </div>
+                        <div class="col-12">
+                            <label for="course" class="form-label ">Course</label>
+                            <select type="text" class="form-select" id="course">
+                                <option value="">Select a course</option>
+                                <option value="BSIT">Bachelor of Science in Information Technology</option>
+                                <option value="BSCS">Bachelor of Science in Computer Science</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button class="btn btn-success mt-3" onclick="verifyStudent()">Verify</button>
+                        </div>
+                    </div>
+                    <div id="instructions" class="d-none row g-2">
+                        <div class="col-12">
+                            <ol class="gap-2">
+                                <li>Read each question carefully before answering.</li>
+                                <li>Answer all questions to the best of your ability.</li>
+                                <li>Manage your time wisely. You have <strong>60 minutes</strong> to complete the exam.</li>
+                                <li>Do not use any external resources or communicate with others during the exam.</li>
+                                <li>Click the "Submit" button once you have completed the exam.</li>
+                            </ol>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button class="btn btn-success mt-3" onclick="countdown()">Start Exam!</button>
+                        </div>
+                    </div>
+                    <div id="exam" class="d-none row g-2">
+
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+</body>
+<script src="index.js"></script>
+<script src="steps.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</html>

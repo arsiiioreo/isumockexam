@@ -17,3 +17,26 @@
 .swal2-deny {
     background-color: #dc3545 !important;
 }
+
+/* Always show border */
+.btn-check + label {
+    border: 1px solid #dee2e6; /* light gray border */
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.btn-check + label:hover {
+    background-color: var(--bs-gray-300) !important; /* Bootstrap primary color */
+}
+
+/* When checked (selected) */
+.btn-check:checked + label {
+    background-color: var(--bs-secondary) !important; /* Bootstrap primary color */
+    color: white !important; /* text turns white for contrast */
+}
+
+#exam label {
+    --bs-btn-font-size: 0.8rem !important;
+}

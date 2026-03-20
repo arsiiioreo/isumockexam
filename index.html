@@ -23,10 +23,16 @@
                 <small class="w-75 text-center">This is page is not associated with any ISU campus and the content of the exam is not official.</small>
             </div>
         </div>
+
+        <!-- Time -->
+        <div id="time" class="d-none justify-content-end align-items-end p-2 mb-2 gap-2" style="max-width: 600px; width: 90%;">
+            <span class="fs-6 fw-bold" id="time">Time</span>
+            <span id="timer" class="fs-4 badge text-bg-secondary">00:00:00</span></small>
+        </div>
+        
         <!-- Exam -->
-        <div class="bg-white border-top border-4 border-success p-4 rounded-2 shadow-sm" style="max-width: 600px; width: 90%;">
+        <div class="bg-white border-top border-4 border-success p-4 rounded-2 shadow-sm" style="max-width: 600px; width: 90%; max-height: 70vh; height: auto; overflow: hidden;">
             <div class="card-body">
-                <small id="time" class="d-none">Timer: <span id="timer">00:00:00</span></small>
                 <!-- Exam Header -->
                 <div id="examHeader" class="d-flex flex-column mb-4">
                     <h3 id="headerTitle" class="fw-bold mb-1"></h5>
@@ -61,7 +67,7 @@
                             </select>
                         </div>
                         <div class="col-12 text-end">
-                            <button class="btn btn-success mt-3" onclick="verifyStudent()">Verify</button>
+                            <button class="btn btn-success" onclick="verifyStudent()">Verify</button>
                         </div>
                     </div>
                     <div id="instructions" class="d-none row g-2">
@@ -71,17 +77,54 @@
                                 <li>Answer all questions to the best of your ability.</li>
                                 <li>Manage your time wisely. You have <strong>60 minutes</strong> to complete the exam.</li>
                                 <li>Do not use any external resources or communicate with others during the exam.</li>
-                                <li>Click the "Submit" button once you have completed the exam.</li>
+                                <li>Don't switch to other tabs or applications while taking the exam, doing so will restart the exam.</li>
+                                <li>Click the <span class="btn btn-sm btn-success" style="cursor: default;">Submit</span> button once you have completed the exam.</li>
                             </ol>
                         </div>
                         <div class="col-12 text-end">
-                            <button class="btn btn-success mt-3" onclick="countdown()">Start Exam!</button>
+                            <button class="btn btn-success" onclick="countdown()">Start Exam!</button>
                         </div>
                     </div>
-                    <div id="exam" class="d-none row g-2">
+                    <div id="exam" class="d-none flex-column gap-4 w-100 overflow-xs-hidden" style="max-height: 100%;">
+                        <!-- QUESTION CARD -->
+                        <div id="question" class="" style="overflow-y: auto; max-height: 50vh; scrollbar-width: thin;">
+                            <span class="form-label fw-bold">1. Question appears here.</span>
 
+                            <div class="row g-2 p-2 w-100">
+                                <div class="col-md-6 col-12">
+                                    <input type="radio" class="btn-check" name="q1" id="q1-opt1">
+                                    <label class="btn w-100 text-start option-btn" for="q1-opt1">Option 1</label>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <input type="radio" class="btn-check" name="q1" id="q1-opt2">
+                                    <label class="btn w-100 text-start option-btn" for="q1-opt2">Option 2</label>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <input type="radio" class="btn-check" name="q1" id="q1-opt3">
+                                    <label class="btn w-100 text-start option-btn" for="q1-opt3">Option 3</label>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <input type="radio" class="btn-check" name="q1" id="q1-opt4">
+                                    <label class="btn w-100 text-start option-btn" for="q1-opt4">Option 4</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between pt-3">
+                            <button id="prevBtn" class="btn btn-secondary" onclick="prevCategory()" disabled>Previous</button>
+                            <button id="nextBtn" class="btn btn-primary" onclick="nextCategory()">Next</button>
+                        </div>
                     </div>
-                </div>
+                    <!-- Result View -->
+                    <div id="result" class="d-none d-flex flex-column gap-4 w-100 overflow-y-auto overflow-xs-hidden" style="max-height: 100%; scrollbar-width: thin;">
+                        <div id="resultContent" class="" style="overflow-y: auto; max-height: 50vh; scrollbar-width: thin;">
+                            <!-- Score Summary and Results will be inserted here -->
+                        </div>
+                    </div>                
                 </div>
             </div>
         </div>
@@ -92,6 +135,7 @@
 </body>
 <script src="index.js"></script>
 <script src="steps.js"></script>
+<script src="questions.js"></script>
+<script src="process.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script></html>
